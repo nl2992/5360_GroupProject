@@ -15,9 +15,9 @@
   - Out-of-sample window `tau = 1 quarter`
   - Each quarter is optimized on the immediately preceding 4 years and then traded on the adjacent next quarter.
 - Optimization target: `Net Profit / Max Drawdown` (`RoA`).
-- Transaction-cost assumptions used in the backtest:
+- Transaction-cost assumptions used in the canonical official run:
   - `TY`: `$18.625` round-turn per contract
-  - `BTC`: `$50.00` round-turn per contract
+  - `BTC`: `$25.00` round-turn per contract
 - Important reporting note:
   - The walk-forward OOS equity curve is marked to market bar by bar.
   - The OOS trade table contains only closed trades.
@@ -34,16 +34,15 @@
 - Net Profit: `$47,618.66`
 - Net Max Drawdown: `$30,234.59`
 - Net RoA: `1.575`
-- Annualized net return: `1.14%`
+- Annualized net return: `1.02%`
 - Annualized net volatility: `5.02%`
 - Annualized net Sharpe: `0.228`
 - Closed trades: `403`
 - Win rate: `31.27%`
 - Average winner: `$1,176.62`
-- Average loser: `-$920.53`
+- Average loser: `-920.53`
 - Profit factor: `0.581`
 - Average trade duration: `922.9` bars
-  - roughly `11.5` TY sessions
 - Total transaction cost paid: `$8,576.81`
 - Turnover: `921.0` contracts
 
@@ -52,20 +51,19 @@
 - Date range: `11/19/2023 21:05` to `02/08/2026 23:15`
 - OOS periods: `6`
 - Story / modal configuration: `L = 288`, `S = 0.01`
-- Net Profit: `$465,260.50`
-- Net Max Drawdown: `$140,383.75`
-- Net RoA: `3.314`
-- Annualized net return: `125.12%`
-- Annualized net volatility: `44.17%`
-- Annualized net Sharpe: `2.833`
+- Net Profit: `$490,398.00`
+- Net Max Drawdown: `$138,408.75`
+- Net RoA: `3.543`
+- Annualized net return: `226.68%`
+- Annualized net volatility: `42.77%`
+- Annualized net Sharpe: `2.980`
 - Closed trades: `1,005`
-- Win rate: `41.39%`
-- Average winner: `$4,464.16`
-- Average loser: `-$2,365.88`
-- Profit factor: `1.333`
+- Win rate: `41.79%`
+- Average winner: `$4,446.57`
+- Average loser: `-2,357.00`
+- Profit factor: `1.354`
 - Average trade duration: `33.0` bars
-  - about `2.75` trading days
-- Total transaction cost paid: `$50,275.00`
+- Total transaction cost paid: `$25,137.50`
 - Turnover: `2,011.0` contracts
 
 ## 3. Full-Sample Comparison
@@ -74,31 +72,31 @@
 
 - Full-sample configuration: `L = 1440`, `S = 0.01`
 - Net Profit: `$85,134.72`
-- Net Max Drawdown: `$15,273.13`
+- Net Max Drawdown: `$15,273.12`
 - Net RoA: `5.574`
-- Annualized net return: `1.53%`
+- Annualized net return: `1.47%`
 - Annualized net volatility: `3.87%`
 - Annualized net Sharpe: `0.396`
 - Closed trades: `719`
 - Win rate: `41.31%`
 - Average winner: `$1,168.21`
-- Average loser: `-$620.43`
+- Average loser: `-620.43`
 - Profit factor: `1.325`
 
 ### BTC full-sample
 
 - Full-sample configuration: `L = 288`, `S = 0.01`
-- Net Profit: `$1,605,307.00`
-- Net Max Drawdown: `$140,383.75`
-- Net RoA: `11.435`
-- Annualized net return: `51.23%`
-- Annualized net volatility: `12.09%`
-- Annualized net Sharpe: `4.237`
+- Net Profit: `$1,727,344.50`
+- Net Max Drawdown: `$138,408.75`
+- Net RoA: `12.480`
+- Annualized net return: `67.75%`
+- Annualized net volatility: `11.18%`
+- Annualized net Sharpe: `4.684`
 - Closed trades: `4,881`
-- Win rate: `43.29%`
-- Average winner: `$2,185.60`
-- Average loser: `-$1,088.59`
-- Profit factor: `1.533`
+- Win rate: `44.27%`
+- Average winner: `$2,161.78`
+- Average loser: `-1,082.98`
+- Profit factor: `1.586`
 
 ## 4. OOS vs Full-Sample Decay
 
@@ -110,14 +108,9 @@
 
 ### BTC
 
-- OOS / full-sample net profit ratio: `0.290`
-- OOS / full-sample net RoA ratio: `0.290`
+- OOS / full-sample net profit ratio: `0.284`
+- OOS / full-sample net RoA ratio: `0.284`
 - OOS / full-sample trade-count ratio: `0.206`
-
-Interpretation:
-
-- `TY` remains profitable OOS, but the OOS RoA is much weaker than the full-sample benchmark.
-- `BTC` remains strongly profitable OOS, but still shows material decay relative to the in-sample / full-history fit.
 
 ## 5. Parameter Behavior by Quarter
 
@@ -127,19 +120,13 @@ Interpretation:
   - `L = 1440, S = 0.01` selected `19` times
   - `L = 1920, S = 0.04` selected `18` times
   - `L = 1920, S = 0.03` selected `13` times
-- Interpretation:
-  - TY prefers longer horizons.
-  - The most common lookbacks are around `1440` to `1920` bars, which is consistent with the professor’s “longer-horizon trend-following” story for Treasuries.
 
 ### BTC
 
 - Most frequent quarterly selections:
   - `L = 288, S = 0.01` selected `4` times
-  - `L = 576, S = 0.01` selected `1` time
-  - `L = 1152, S = 0.01` selected `1` time
-- Interpretation:
-  - BTC prefers much faster trend horizons than TY.
-  - This matches the narrative that BTC’s trend-following inefficiency is easier to see at shorter horizons.
+  - `L = 576, S = 0.01` selected `1` times
+  - `L = 1152, S = 0.01` selected `1` times
 
 ## 6. Best and Worst OOS Quarters
 
@@ -147,16 +134,16 @@ Interpretation:
 
 - Best OOS quarter by net objective:
   - Period `44`
-  - `07/07/1998` to `10/06/1998`
-  - `L = 1920`, `S = 0.03`
+  - `07/07/1998 13:30` to `10/06/1998 12:05`
+  - `L = 1920`, `S = 0.030`
   - Net Profit: `$7,347.06`
   - Net MaxDD: `$1,781.25`
   - Net Objective: `4.125`
 
 - Worst OOS quarter by net objective:
   - Period `105`
-  - `12/26/2013` to `03/27/2014`
-  - `L = 3200`, `S = 0.04`
+  - `12/26/2013 07:55` to `03/27/2014 10:20`
+  - `L = 3200`, `S = 0.040`
   - Net Profit: `-$5,109.06`
   - Net MaxDD: `$5,365.38`
   - Net Objective: `-0.952`
@@ -165,29 +152,27 @@ Interpretation:
 
 - Best OOS quarter by net objective:
   - Period `6`
-  - `09/24/2025` to `02/08/2026`
-  - `L = 1152`, `S = 0.01`
-  - Net Profit: `$127,821.25`
-  - Net MaxDD: `$18,918.75`
-  - Net Objective: `6.756`
+  - `09/24/2025 11:50` to `02/08/2026 23:15`
+  - `L = 1152`, `S = 0.010`
+  - Net Profit: `$130,296.25`
+  - Net MaxDD: `$18,668.75`
+  - Net Objective: `6.979`
 
 - Worst OOS quarter by net objective:
   - Period `5`
-  - `05/14/2025` to `09/24/2025`
-  - `L = 288`, `S = 0.01`
-  - Net Profit: `-$69,686.25`
-  - Net MaxDD: `$140,383.75`
-  - Net Objective: `-0.496`
+  - `05/14/2025 02:50` to `09/24/2025 11:45`
+  - `L = 288`, `S = 0.010`
+  - Net Profit: `-$66,023.75`
+  - Net MaxDD: `$138,408.75`
+  - Net Objective: `-0.477`
 
 ## 7. Matlab-Parity Reference Split Appendix
-
-These are useful as implementation-validation / appendix results rather than the main assignment walk-forward result.
 
 ### TY reference split
 
 - Auto split:
-  - In-sample: `01/03/1983` to `06/26/2013`
-  - OOS: `06/27/2013` to `04/10/2026`
+  - In-sample: `12/12/1983 10:40` to `06/26/2013 13:55`
+  - OOS: `06/27/2013 07:25` to `04/10/2026 13:55`
   - `barsBack = 17001`
 - Best reference configuration: `L = 1280`, `S = 0.01`
 - Reference OOS net profit: `$32,191.25`
@@ -197,32 +182,25 @@ These are useful as implementation-validation / appendix results rather than the
 ### BTC reference split
 
 - Auto split:
-  - In-sample: `12/18/2017` to `10/12/2023`
-  - OOS: `10/13/2023` to `04/10/2026`
+  - In-sample: `03/15/2018 23:15` to `10/12/2023 23:55`
+  - OOS: `10/13/2023 00:00` to `04/10/2026 16:00`
   - `barsBack = 17001`
 - Best reference configuration: `L = 576`, `S = 0.01`
-- Reference OOS net profit: `$398,854.75`
-- Reference OOS net max drawdown: `$101,235.25`
-- Reference OOS net RoA: `3.940`
+- Reference OOS net profit: `$421,692.25`
+- Reference OOS net max drawdown: `$99,860.25`
+- Reference OOS net RoA: `4.223`
 
-## 8. Figures To Use In The Report / Slides
+## 8. Supporting Files
 
-- TY:
-  - [TY_reference_growth_of_1.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/TY/TY_reference_growth_of_1.png)
-  - [TY_reference_underwater.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/TY/TY_reference_underwater.png)
-  - [TY_reference_costs_turnover.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/TY/TY_reference_costs_turnover.png)
-  - [TY_reference_oos_growth_of_1.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/TY/TY_reference_oos_growth_of_1.png)
-  - [TY_reference_oos_underwater.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/TY/TY_reference_oos_underwater.png)
+- Core metrics table: [report_core_metrics.csv](report_core_metrics.csv)
+- C++ master summary: [tf_backtest_summary.csv](results_cpp_official_quick/tf_backtest_summary.csv)
+- Overview report table: [cpp_backtest_report_overview.csv](cpp_backtest_report_overview.csv)
 
-- BTC:
-  - [BTC_reference_growth_of_1.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/BTC/BTC_reference_growth_of_1.png)
-  - [BTC_reference_underwater.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/BTC/BTC_reference_underwater.png)
-  - [BTC_reference_costs_turnover.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/BTC/BTC_reference_costs_turnover.png)
-  - [BTC_reference_oos_growth_of_1.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/BTC/BTC_reference_oos_growth_of_1.png)
-  - [BTC_reference_oos_underwater.png](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/BTC/BTC_reference_oos_underwater.png)
+## 9. Sources And Assumptions
 
-## 9. Supporting Files
-
-- Core metrics table: [report_core_metrics.csv](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/report_core_metrics.csv)
-- C++ master summary: [tf_backtest_summary.csv](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp/tf_backtest_summary.csv)
-- Overview report table: [cpp_backtest_report_overview.csv](/Users/nigelli/Desktop/Columbia%20MAFN/26Spring/MATH5360/Final%20Project/MATH5360_Final_Project/results_cpp_report/cpp_backtest_report_overview.csv)
+- [Final Project MATH GR5360.pdf](../Final%20Project%20MATH%20GR5360.pdf)
+- professor-provided `main.m` and `ezread.m`
+- course lecture material on Variance Ratio, Push-Response, and drawdown-family measures
+- Official `TF Data` sheet values used in the canonical run:
+  - `TY` slippage = `$18.625` round-turn
+  - `BTC` slippage = `$25.00` round-turn
